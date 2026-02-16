@@ -21,6 +21,13 @@ const Input = () => {
     }
   };
 
+  const handleKeyDown = (event) => {
+    if ((event.key === "Tab" || event.key === "ArrowRight") && hint) {
+      event.preventDefault();
+      setInputValue(hint);
+    }
+  };
+
   return (
     <div className="input">
       <label htmlFor="input">{hint}</label>
@@ -29,6 +36,7 @@ const Input = () => {
         id="input"
         value={inputValue}
         onChange={handleChange}
+        onKeyDown={handleKeyDown}
       />
     </div>
   );
